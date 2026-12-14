@@ -1225,7 +1225,7 @@ function lagHint(n){if(LH||FLAT.includes(U.theme)||!THEMES.some(t=>t[0]===LAGT))
 function showLag(){if(FLAT.includes(U.theme))return;
   $$('.toast').forEach(e=>e.remove());const d=document.createElement('div');d.className='toast lagt';d.setAttribute('role','status');
   d.innerHTML='<span>The site seems to be lagging. Try the lightest theme.</span><button class="go" data-act="lagyes">Switch to '+LAGN+'</button><button data-act="lagno" aria-label="Dismiss">Not now</button>';
-  document.body.append(d);setTimeout(()=>d.remove(),15000)}
+  document.body.append(d);setTimeout(()=>d.remove(),20000)}
 function jank(){const n=performance.now();if(n-JT0>=6000)lagHint(n);if(n-JT0<6000||JD||U.qm!=='auto')return;JK=JK.filter(x=>n-x<10000);JK.push(n);
   if(JK.length>=6){const i=TIERS.indexOf(tier());if(i>0){JD=1;const t=TIERS[i-1];store.set('csq-tier',{tier:t,ts:Date.now()});setTier(t);toast('Switched to smoother graphics (Settings → Graphics)')}}}
 try{if(PerformanceObserver.supportedEntryTypes&&PerformanceObserver.supportedEntryTypes.includes('long-animation-frame'))

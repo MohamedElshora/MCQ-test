@@ -1140,6 +1140,26 @@ html.phone:not(.still) .btn.p{transition:transform .2s var(--ease,ease),backgrou
 /* pre.code holds the line-number counter (counter-reset:ln); "contain:style" on it scoped the counter and every line read 1 on phones */
 html.phone #app{contain:layout style}
 html.phone pre.code{contain:layout}
+
+/* Lag hint popup ("The site seems to be lagging…"): it reuses .toast, which is click-through (pointer-events:none)
+   and fades itself out after 2.4s. This popup has buttons and stays up for 20s, so it must take taps and stay visible.
+   Lives here (not app.css) because extras.css loads in both looks; app.css is switched off in Fusion. */
+.toast.lagt{
+  pointer-events:auto;animation:none;opacity:1;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;
+  width:min(calc(100vw - 24px),520px);max-width:calc(100vw - 24px);box-sizing:border-box;
+  z-index:200;touch-action:manipulation;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 88px)
+}
+.toast.lagt span{flex:1 1 100%;text-align:center}
+.toast.lagt button{
+  pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line,var(--hair-s,currentColor));
+  background:var(--glass,var(--surface,transparent));color:var(--ink,inherit);font-family:inherit;font-weight:700;font-size:14px;line-height:1.2
+}
+.toast.lagt button.go{background:var(--acc,var(--accent,#6366f1));border-color:transparent;color:var(--on-acc,#fff)}
+html:not(.still) .toast.lagt{animation:lagin .3s ease-out}
+@keyframes lagin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
 </style>
 <style id="appcss" media="all">/* C# Quiz: themes, components, animations, quality tiers */
 @font-face{font-family:"Manrope Fallback";src:local("Arial");size-adjust:103%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
@@ -1966,7 +1986,7 @@ html.hid .gate .gbtn::after{animation-play-state:paused!important}
 [data-theme=classic-indigo] .btn.p{background:#6366f1;border-color:#818cf8;color:#fff;box-shadow:0 0 18px rgba(99,102,241,.5)}
 [data-theme=classic-indigo] .btn.p:hover:not(:disabled){background:#4f46e5}
 .lagt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:min(92vw,520px)}
-.lagt button{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:10px;padding:6px 12px;font:700 13px/1.2 inherit;cursor:pointer}
+.lagt button{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}
 .lagt button.go{background:var(--acc);border-color:transparent;color:var(--on-acc)}
 [data-theme=classic-indigo] .opt.sel .key{background:#6366f1;color:#fff}
 [data-theme=classic-indigo] .opt.ok .key{background:#34d399;color:#0b1220}
@@ -3240,7 +3260,7 @@ function lagHint(n){if(LH||FLAT.includes(U.theme)||!THEMES.some(t=>t[0]===LAGT))
 function showLag(){if(FLAT.includes(U.theme))return;
   $$('.toast').forEach(e=>e.remove());const d=document.createElement('div');d.className='toast lagt';d.setAttribute('role','status');
   d.innerHTML='<span>The site seems to be lagging. Try the lightest theme.</span><button class="go" data-act="lagyes">Switch to '+LAGN+'</button><button data-act="lagno" aria-label="Dismiss">Not now</button>';
-  document.body.append(d);setTimeout(()=>d.remove(),15000)}
+  document.body.append(d);setTimeout(()=>d.remove(),20000)}
 function jank(){const n=performance.now();if(n-JT0>=6000)lagHint(n);if(n-JT0<6000||JD||U.qm!=='auto')return;JK=JK.filter(x=>n-x<10000);JK.push(n);
   if(JK.length>=6){const i=TIERS.indexOf(tier());if(i>0){JD=1;const t=TIERS[i-1];store.set('csq-tier',{tier:t,ts:Date.now()});setTier(t);toast('Switched to smoother graphics (Settings → Graphics)')}}}
 try{if(PerformanceObserver.supportedEntryTypes&&PerformanceObserver.supportedEntryTypes.includes('long-animation-frame'))
