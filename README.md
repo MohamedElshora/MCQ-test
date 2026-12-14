@@ -1,2 +1,2 @@
-# MCQ-test
-testing updates to the website
+# C-MCQ
+MCQ questions for C# midterm exam
